@@ -1,7 +1,3 @@
-//
-// Created by Куимов Михаил on 13.11.2025.
-//
-
 #ifndef ORDERBOOK_H
 #define ORDERBOOK_H
 #include <unordered_map>
@@ -10,14 +6,24 @@
 #include "Order.h"
 
 class OrderBook {
-  	std::unordered_map<OrderId, std::multimap<double, Order>::iterator> indexBid;
-	std::unordered_map<OrderId, std::multimap<double, Order>::iterator> indexAsk;
-  	std::multimap<double, Order, std::greater<double>> 					bids;
-	std::multimap<double, Order> 										asks;
+  	std::unordered_map<OrderId, std::multimap<double, Order>::iterator> indexBid;	// buy-ордера
+	std::unordered_map<OrderId, std::multimap<double, Order>::iterator> indexAsk;	// sell-ордера
+
+  	std::multimap<double, Order, std::greater<double>> 	bids;	// покупатели (лучшая цена первая)
+	std::multimap<double, Order>						asks;	// продавцы (худшая цена первая)
+
+	std::mutex m;
+
+	std::vector<Trade> matchOrder(const Order& order, int currentTime) {
+		std::vector<Trade> trades;
+		// Matching logic to be implemented
+		return trades;
+	}
 
   	public:
 		std::vector<Trade> addOrder(const Order& order, int currentTime) {
-            std::vector<Trade> trades;
+            std::lock_guard<std::mutex> lk(m);
+			return matchOrder(order, currentTime);
 		};
 };
 
